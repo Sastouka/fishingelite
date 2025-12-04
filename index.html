@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fishing Elite - The Ultimate Sport Fishing App</title>
+    
+    <link rel="icon" type="image/png" href="icon.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-orange: #FF5722;
+            --secondary-orange: #FF8A65;
+            --dark-bg: #050505;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-muted: #aaaaaa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            /* Image de fond identique à l'app */
+            background-image: url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5, 5, 5, 0.85); z-index: -1;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .app-logo {
+            width: 160px; height: 160px;
+            border-radius: 40px;
+            box-shadow: 0 0 60px rgba(255, 87, 34, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+            transition: transform 0.3s;
+        }
+        .app-logo:hover { transform: scale(1.05) rotate(2deg); }
+
+        h1 {
+            font-size: 4rem; font-weight: 900; text-transform: uppercase; letter-spacing: 5px; margin: 0;
+            background: linear-gradient(to right, var(--primary-orange), #fff);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        p.tagline {
+            font-size: 1.5rem; color: var(--text-muted); font-weight: 300; letter-spacing: 2px;
+            margin-top: 15px; margin-bottom: 50px; text-transform: uppercase;
+        }
+
+        /* --- FEATURES ICONS --- */
+        .features-preview {
+            display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-bottom: 50px;
+        }
+        .preview-card {
+            background: rgba(255,255,255,0.05); padding: 12px 25px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1);
+            display: flex; align-items: center; gap: 10px; backdrop-filter: blur(5px); font-size: 0.9rem; color: #ddd;
+        }
+        .preview-card i { color: var(--primary-orange); font-size: 1.1rem; }
+
+        /* --- BUTTONS --- */
+        .btn-container {
+            display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; align-items: center;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex; align-items: center; gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Bouton Guide (Glass) */
+        .btn-guide {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+        .btn-guide:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-3px); }
+
+        /* Bouton Google Play (Noir) */
+        .btn-play {
+            background: #000; border: 1px solid #333; color: white; padding: 12px 30px; border-radius: 12px; display: inline-flex; align-items: center; text-decoration: none; transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .btn-play:hover { background: #111; border-color: #555; transform: translateY(-3px); }
+        .play-icon { font-size: 28px; margin-right: 15px; color: #00E676; }
+        .play-text { text-align: left; line-height: 1.2; }
+        .play-text span { display: block; font-size: 11px; opacity: 0.8; }
+        .play-text strong { font-size: 18px; font-family: sans-serif; }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 40px; text-align: center; color: var(--text-muted); font-size: 0.9rem;
+            border-top: 1px solid var(--glass-border);
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .contact-link { color: var(--primary-orange); text-decoration: none; font-weight: bold; margin: 0 15px; transition: color 0.3s; }
+        .contact-link:hover { color: white; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .tagline { font-size: 1rem; }
+            .btn-container { flex-direction: column; width: 100%; max-width: 350px; }
+            .btn, .btn-play { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+
+    <div class="hero">
+        <img src="icon.png" alt="Fishing Elite Logo" class="app-logo">
+        
+        <h1>Fishing<br>Elite</h1>
+        <p class="tagline">The Ultimate Experience</p>
+
+        <div class="features-preview">
+            <div class="preview-card"><i class="fa-solid fa-bolt"></i> AI Predictions</div>
+            <div class="preview-card"><i class="fa-solid fa-map"></i> GPS Spots</div>
+            <div class="preview-card"><i class="fa-solid fa-chart-line"></i> Statistics</div>
+        </div>
+
+        <div class="btn-container">
+            
+            <a href="https://play.google.com/store/apps/details?id=com.sastoukadigital.fishingelite" class="btn-play">
+                <i class="fa-brands fa-google-play play-icon"></i>
+                <div class="play-text">
+                    <span>GET IT ON</span>
+                    <strong>Google Play</strong>
+                </div>
+            </a>
+            
+            <a href="fishingelite.html" class="btn btn-guide">
+                <i class="fa-solid fa-book-open"></i> Manual
+            </a>
+
+            <a href="tutorial.html" class="btn btn-guide" style="border-color: var(--primary-orange); color: var(--primary-orange);">
+                <i class="fa-solid fa-shoe-prints"></i> Tutorial
+            </a>
+
+        </div>
+    </div>
+
+    <footer>
+        <p style="margin-bottom: 15px;">Developed with passion by <strong>Sastouka Digital</strong></p>
+        
+        <div style="margin-bottom: 20px;">
+            <a href="mailto:sastoukadijital@gmail.com" class="contact-link">
+                <i class="fa-solid fa-envelope"></i> Support
+            </a>
+            <span style="color:#444">|</span>
+            <a href="tel:+212652084735" class="contact-link">
+                <i class="fa-brands fa-whatsapp"></i> +212 652 084 735
+            </a>
+        </div>
+        
+        <p style="font-size: 0.75rem; opacity: 0.5;">&copy; 2025 Fishing Elite App. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step-by-Step Tutorial - Fishing Elite</title>
+    
+    <link rel="icon" type="image/png" href="icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #FF5722;
+            --secondary: #FF8A65;
+            --dark: #050505;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.15);
+            --text: #ffffff;
+            --muted: #b0b0b0;
+            --blue: #448AFF; /* Coach Color */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark);
+            background-image: url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .overlay { position: fixed; inset: 0; background: rgba(5, 5, 5, 0.9); z-index: -1; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+
+        /* HEADER */
+        header { text-align: center; margin-bottom: 60px; }
+        .logo { width: 100px; border-radius: 25px; margin-bottom: 20px; border: 2px solid rgba(255,255,255,0.1); }
+        h1 { color: var(--primary); text-transform: uppercase; font-weight: 800; letter-spacing: 2px; margin: 0; font-size: 2.5rem; }
+        .subtitle { color: var(--muted); font-size: 1.1rem; margin-top: 10px; }
+
+        /* TIMELINE STYLES */
+        .timeline { position: relative; padding: 20px 0; }
+        
+        /* Vertical Line */
+        .timeline::before {
+            content: ''; position: absolute; top: 0; bottom: 0; left: 30px;
+            width: 4px; background: rgba(255, 87, 34, 0.3); border-radius: 2px;
+        }
+
+        .step-card {
+            position: relative; margin-bottom: 50px; padding-left: 80px;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+
+        /* Step Number Circle */
+        .step-number {
+            position: absolute; left: 0; top: 0; width: 64px; height: 64px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; font-weight: 900; color: white;
+            box-shadow: 0 0 20px rgba(255, 87, 34, 0.5); border: 4px solid var(--dark); z-index: 2;
+        }
+
+        .step-content {
+            background: var(--glass); backdrop-filter: blur(12px);
+            border: 1px solid var(--border); border-radius: 20px; padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: transform 0.3s;
+        }
+        .step-content:hover { transform: translateY(-5px); border-color: rgba(255, 87, 34, 0.4); }
+
+        .step-title { color: var(--primary); font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .step-desc { color: #ddd; margin-bottom: 15px; }
+        
+        .tip-box {
+            background: rgba(68, 138, 255, 0.1); border-left: 3px solid var(--blue);
+            padding: 10px 15px; border-radius: 0 8px 8px 0; font-size: 0.9rem; color: #bbdefb;
+        }
+
+        /* BUTTONS */
+        .btn-container { text-align: center; margin-top: 60px; }
+        .btn {
+            display: inline-block; padding: 15px 40px; background: transparent; border: 2px solid var(--primary);
+            color: var(--primary); font-weight: bold; text-decoration: none; border-radius: 30px;
+            transition: 0.3s; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn:hover { background: var(--primary); color: white; box-shadow: 0 0 20px rgba(255, 87, 34, 0.4); }
+
+        footer { text-align: center; margin-top: 60px; color: #666; font-size: 0.8rem; }
+
+        @media (max-width: 600px) {
+            .timeline::before { left: 20px; }
+            .step-number { width: 44px; height: 44px; font-size: 1.2rem; }
+            .step-card { padding-left: 60px; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+
+    <div class="container">
+        <header>
+            <img src="icon.png" alt="Logo" class="logo">
+            <h1>Master The App</h1>
+            <p class="subtitle">6 Steps to Become a Fishing Elite</p>
+        </header>
+
+        <div class="timeline">
+            
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <div class="step-title"><i class="fa-solid fa-gears"></i> Setup & GPS</div>
+                    <p class="step-desc">
+                        Upon first launch, ensure you allow <strong>Location Permissions</strong>. 
+                        The app needs this to analyze your specific spot's pressure and wind.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <div class="step-title"><i class="fa-solid fa-cloud-sun-rain"></i> Check Forecasts</div>
+                    <p class="step-desc">
+                        Tap the main Orange Score Card to open the <strong>7-Day Forecast</strong>.
+                        <br>• Scroll through the graphs.
+                        <br>• Look for a <strong>Pressure Drop</strong> (e.g., from 1020 to 1010 hPa). This is your signal to go!
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <div class="step-title" style="color:var(--blue)"><i class="fa-solid fa-user-astronaut"></i> Ask the Coach</div>
+                    <p class="step-desc">
+                        Before choosing your gear, tap the <strong>"COACH"</strong> button.
+                        <br>The AI analyzes current wind and temp to suggest:
+                        <br>• <em>"Use surface lures"</em> (if low pressure/cloudy).
+                        <br>• <em>"Fish deep/slow"</em> (if high pressure/cold).
+                    </p>
+                    <div class="tip-box">
+                        <i class="fa-solid fa-lightbulb"></i> <strong>Tip:</strong> Follow the coach's advice on bait color based on water visibility.
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <div class="step-title"><i class="fa-solid fa-map-location-dot"></i> Scout the Spot</div>
+                    <p class="step-desc">
+                        Open the <strong>Map Tab</strong>. Switch to "Satellite" mode to find hidden structures, weed beds, or river bends where predators hide.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <div class="step-title"><i class="fa-solid fa-camera"></i> Catch & Log</div>
+                    <p class="step-desc">
+                        Fish on! Press the orange <strong>(+)</strong> button.
+                        <br>1. Take a quick photo.
+                        <br>2. GPS, Date, and Time are auto-saved.
+                        <br>3. Save your trophy.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <div class="step-title"><i class="fa-solid fa-chart-pie"></i> Analyze Stats</div>
+                    <p class="step-desc">
+                        After several trips, tap the <strong>"STATS"</strong> button.
+                        <br>• <strong>Species Pie Chart:</strong> What do you catch the most?
+                        <br>• <strong>Weight Curve:</strong> Are your fish getting bigger?
+                    </p>
+                    <div class="tip-box">
+                        <i class="fa-solid fa-check"></i> Use stats to refine your technique and target bigger fish.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="btn-container">
+            <a href="index.html" class="btn"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+        </div>
+
+        <footer>
+            &copy; 2025 Fishing Elite Guide.
+        </footer>
+    </div>
+
+</body>
+</html>

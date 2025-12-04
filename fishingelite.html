@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fishing Elite - User Manual</title>
+    
+    <link rel="icon" type="image/png" href="icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #FF5722; --secondary: #FF8A65;
+            --dark: #050505; --glass: rgba(255, 255, 255, 0.07);
+            --border: rgba(255, 255, 255, 0.15); --text: #ffffff; --muted: #b0b0b0;
+            --blue: #448AFF; --cyan: #18FFFF; --green: #69F0AE; --purple: #E040FB;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif; background-color: var(--dark); color: var(--text);
+            background-image: url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover; background-attachment: fixed; background-position: center;
+            line-height: 1.7; overflow-x: hidden;
+        }
+
+        .overlay { position: fixed; inset: 0; background: rgba(5, 5, 5, 0.92); z-index: -1; }
+        .container { max-width: 900px; margin: 0 auto; padding: 50px 20px; }
+
+        /* HEADER */
+        header { text-align: center; margin-bottom: 70px; animation: fadeIn 1s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .app-logo { width: 130px; border-radius: 30px; margin-bottom: 25px; box-shadow: 0 15px 35px rgba(255, 87, 34, 0.4); border: 2px solid rgba(255,255,255,0.1); }
+        h1 { font-size: 3rem; font-weight: 800; text-transform: uppercase; letter-spacing: 3px; margin: 0; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { color: var(--muted); font-size: 1.1rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 10px; }
+
+        /* SECTIONS */
+        .section-title { font-size: 1.8rem; margin-bottom: 30px; display: flex; align-items: center; gap: 15px; color: var(--secondary); border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-top: 60px; }
+        .section-title i { background: rgba(255, 87, 34, 0.2); padding: 10px; border-radius: 12px; font-size: 1.2rem; }
+
+        .card {
+            background: var(--glass); backdrop-filter: blur(12px); border: 1px solid var(--border);
+            border-radius: 20px; padding: 30px; margin-bottom: 25px; transition: transform 0.3s;
+        }
+        .card:hover { transform: translateY(-3px); border-color: rgba(255, 87, 34, 0.3); }
+        
+        .card h3 { color: white; font-size: 1.3rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .card p { color: #ccc; margin-bottom: 15px; font-size: 0.95rem; }
+
+        /* LISTS & STEPS */
+        ul.steps { list-style: none; counter-reset: my-counter; padding-left: 10px; }
+        ul.steps li { position: relative; padding-left: 45px; margin-bottom: 15px; color: #ddd; }
+        ul.steps li::before {
+            counter-increment: my-counter; content: counter(my-counter);
+            position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+            background: var(--primary); color: white; border-radius: 50%;
+            text-align: center; line-height: 30px; font-weight: bold; font-size: 0.8rem;
+        }
+
+        /* GRID LAYOUTS */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .mini-card { background: rgba(255,255,255,0.03); padding: 20px; border-radius: 15px; border: 1px solid var(--border); }
+        .mini-card h4 { color: var(--primary); margin-bottom: 8px; font-size: 1rem; }
+        .mini-card span { font-size: 0.85rem; color: #aaa; }
+
+        /* SCORE LEGEND */
+        .score-legend { display: flex; gap: 10px; margin-top: 15px; }
+        .score-badge { padding: 5px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; color: black; }
+        .score-low { background: #FF5252; } .score-mid { background: #FFD740; } .score-high { background: #69F0AE; }
+
+        /* FAQ */
+        .faq-item { border-left: 3px solid var(--border); padding-left: 20px; margin-bottom: 20px; }
+        .faq-item h4 { color: var(--secondary); margin-bottom: 5px; }
+
+        /* BUTTONS (Back to Home) */
+        .btn-container { text-align: center; margin-top: 60px; margin-bottom: 30px; }
+        .btn {
+            display: inline-block; padding: 15px 40px; background: transparent; border: 2px solid var(--primary);
+            color: var(--primary); font-weight: bold; text-decoration: none; border-radius: 30px;
+            transition: 0.3s; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn:hover { background: var(--primary); color: white; box-shadow: 0 0 20px rgba(255, 87, 34, 0.4); }
+
+        footer { text-align: center; margin-top: 40px; padding-top: 30px; border-top: 1px solid var(--border); color: #666; font-size: 0.9rem; }
+        
+        /* COLORS & UTILS */
+        .text-blue { color: var(--blue); } .text-cyan { color: var(--cyan); } .text-purple { color: var(--purple); }
+        @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } h1 { font-size: 2.2rem; } }
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+
+    <div class="container">
+        <header>
+            <img src="icon.png" alt="Logo" class="app-logo">
+            <h1>Fishing Elite</h1>
+            <p class="subtitle">Complete User Manual v1.2</p>
+        </header>
+
+        <h2 class="section-title"><i class="fa-solid fa-gauge-high"></i> The Dashboard</h2>
+        
+        <div class="card">
+            <h3><i class="fa-solid fa-star text-cyan"></i> The Activity Score</h3>
+            <p>The central element of the app. This percentage (0-100%) predicts predatory fish feeding behavior based on real-time algorithm (Pressure + Wind + Temp).</p>
+            
+            <div class="score-legend">
+                <div class="score-badge score-low">0-40% : Low</div>
+                <div class="score-badge score-mid">40-70% : Average</div>
+                <div class="score-badge score-high">70-100% : Excellent</div>
+            </div>
+            <p style="margin-top:15px; font-size:0.85rem; color:#888;">*Tip: A score above 75% often indicates a pressure drop or ideal moon phase. Go fishing!</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="mini-card">
+                <h4><i class="fa-solid fa-cloud-sun-rain text-blue"></i> 7-Day Forecast</h4>
+                <span>Tap the orange weather card to open detailed graphs. Swipe horizontally to see the trend for the coming week.</span>
+            </div>
+            <div class="mini-card">
+                <h4><i class="fa-solid fa-moon text-purple"></i> Astro Data</h4>
+                <span>Check Sunrise/Sunset times. The <strong>Zenith</strong> (sun at highest point) is often a key feeding time for Pike and Bass.</span>
+            </div>
+        </div>
+
+        <h2 class="section-title"><i class="fa-solid fa-temperature-half"></i> Reading Conditions</h2>
+        
+        <div class="card">
+            <h3><i class="fa-solid fa-gauge-simple-high"></i> Atmospheric Pressure</h3>
+            <p>Fish have a swim bladder sensitive to pressure changes. Here is how to interpret the data:</p>
+            <ul style="padding-left:20px; color:#ccc; list-style-type:disc;">
+                <li><strong>Rising (1015+ hPa):</strong> Fish might suspend in water columns. Activity slows down.</li>
+                <li><strong>Stable (1013 hPa):</strong> Normal activity. Good for general fishing.</li>
+                <li><strong>Falling (< 1010 hPa):</strong> <strong class="text-green" style="color:var(--green)">BEST TIME!</strong> Fish feed aggressively before a storm.</li>
+            </ul>
+        </div>
+
+        <h2 class="section-title"><i class="fa-solid fa-map-location-dot"></i> GPS Mapping</h2>
+        <div class="card">
+            <p>The map automatically centers on your location using the device GPS.</p>
+            <ul class="steps">
+                <li><strong>Navigate:</strong> Drag to move, pinch to zoom.</li>
+                <li><strong>Layers:</strong> Tap the <i class="fa-solid fa-layer-group"></i> icon to switch to <strong>Satellite Mode</strong> to find submerged structures or vegetation.</li>
+                <li><strong>Add Spot:</strong> Long-press anywhere on the map to manually add a "Catch" at that specific location without being there physically.</li>
+            </ul>
+        </div>
+
+        <h2 class="section-title"><i class="fa-solid fa-camera"></i> Catch Logbook</h2>
+        <div class="card">
+            <h3>How to record a catch?</h3>
+            <p>Never forget a trophy again. Follow these steps:</p>
+            <ul class="steps">
+                <li>Tap the big orange <strong>(+)</strong> button at the bottom center.</li>
+                <li><strong>Take Photo:</strong> Use the camera or select from gallery.</li>
+                <li><strong>Details:</strong> The app auto-fills the Date, Time, and GPS. You just enter the <strong>Species</strong> (e.g., Black Bass) and <strong>Weight</strong>.</li>
+                <li><strong>Save:</strong> Tap the checkmark. The catch is now in your "Trophy Room" (Logbook tab).</li>
+            </ul>
+            <p style="font-size:0.9rem; color:var(--blue);"><i class="fa-solid fa-share-nodes"></i> <strong>Share:</strong> From the logbook, tap a catch to share a "Trophy Card" image with friends on WhatsApp/Social Media.</p>
+        </div>
+
+        <h2 class="section-title"><i class="fa-solid fa-crown"></i> Pro Features (IAP)</h2>
+        <div class="grid-2">
+            <div class="mini-card" style="border-color: var(--blue);">
+                <h4 class="text-blue"><i class="fa-solid fa-user-astronaut"></i> Virtual Coach</h4>
+                <span>AI-driven advice. Based on current temp/wind, it tells you: "Use surface lures", "Fish deep", or "Try bright colors".</span>
+            </div>
+            <div class="mini-card" style="border-color: var(--primary);">
+                <h4 style="color:var(--primary)"><i class="fa-solid fa-chart-pie"></i> Statistics</h4>
+                <span>Visual breakdown of your fishing career. See which species you catch the most and track your personal weight records.</span>
+            </div>
+        </div>
+
+        <h2 class="section-title"><i class="fa-solid fa-circle-question"></i> FAQ & Troubleshooting</h2>
+        
+        <div class="card">
+            <div class="faq-item">
+                <h4>GPS is not working / "Waiting for location..."</h4>
+                <p>Ensure that Location Services are enabled in your phone settings. Go to <em>Settings > Apps > Fishing Elite > Permissions</em> and allow "Location".</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>Does the app work offline?</h4>
+                <p>The <strong>Logbook</strong> and saved <strong>Spots</strong> work offline. However, Weather Data and Map Layers require an internet connection to update.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>I bought Premium but it's locked.</h4>
+                <p>Go to <strong>Settings</strong> and tap "Restore Purchases". Ensure you are logged into the same Google Play account used for purchase.</p>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <a href="index.html" class="btn"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+        </div>
+
+        <footer>
+            <div style="margin-bottom: 20px;">
+                <a href="mailto:sastoukadijital@gmail.com" style="color:white; text-decoration:none; margin:0 15px; font-weight:bold;"><i class="fa-solid fa-envelope"></i> Email Support</a>
+                <a href="tel:+212652084735" style="color:white; text-decoration:none; margin:0 15px; font-weight:bold;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+            </div>
+            <p>&copy; 2025 Fishing Elite. Developed by Sastouka Digital.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
